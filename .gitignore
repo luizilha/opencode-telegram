@@ -1,0 +1,9 @@
+/opencode-telegram
+/config.json
+/state.json
+/bridge.log
+*.log
+/.env
+/.env.*
+!.env.example
+/coverage.out
