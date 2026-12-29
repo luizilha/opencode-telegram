@@ -111,6 +111,8 @@ func (a *App) handleCommand(chatID, text string) bool {
 		return a.handleCd(chatID, arg)
 	case "/usage":
 		return a.handleUsage(chatID)
+	case "/git":
+		return a.handleGit(chatID, arg)
 	}
 	return false
 }

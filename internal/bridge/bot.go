@@ -28,6 +28,7 @@ Manda sua mensagem e eu executo no OpenCode (auto-aprovado).
 /cd <n|..|caminho> — entra em um diretório (n = número do /ls)
 /stop — cancela a execução em andamento
 /usage — mostra o uso do plano OpenCode Go (5h, semanal, mensal)
+/git <status|diff|log|show|branch|switch|add|commit> — git local sem gastar tokens (/git help)
 /help — esta ajuda`
 
 type bubble struct {

@@ -32,6 +32,28 @@ func escapeHTML(s string) string {
 	return strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;").Replace(s)
 }
 
+// EscapeHTML escapes text for Telegram HTML parse mode.
+func EscapeHTML(s string) string {
+	return escapeHTML(s)
+}
+
+// RenderCodeChunks renders preformatted code as Telegram HTML chunks, using
+// lang for optional syntax highlighting and splitting without breaking tags.
+func RenderCodeChunks(code, lang string, limit int) []string {
+	if limit <= 0 {
+		limit = 3900
+	}
+	blocks := splitBlock(mdBlock{kind: "code", text: code, lang: lang}, limit)
+	out := make([]string, 0, len(blocks))
+	for _, block := range blocks {
+		out = append(out, renderBlock(block))
+	}
+	if len(out) == 0 {
+		out = []string{"<pre></pre>"}
+	}
+	return out
+}
+
 func escapeAttr(s string) string {
 	return strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;").Replace(s)
 }

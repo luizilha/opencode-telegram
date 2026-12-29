@@ -109,6 +109,7 @@ bridge.App.handleMessage
 | `models.go` | Cache, pesquisa e seleção de modelos. |
 | `agents.go` | Cache, filtragem e seleção de agentes primários. |
 | `usage.go` | Formatação e apresentação de `/usage`. |
+| `git.go` | Comandos `/git` locais (allowlist de subcomandos, sem shell) e execução do git no `cwd` do chat. |
 | `config.go` | Formato JSON, defaults e carregamento da configuração. |
 | `state.go` | `ChatState`, `Store`, snapshots e persistência protegida por mutex. |
 | `runtime.go` | Registro sincronizado das funções de cancelamento por chat. |
@@ -198,9 +199,14 @@ testes.
 | `/cd [n\|..\|caminho]` | Mostra o diretório ou entra em outro. |
 | `/stop` | Cancela a execução do chat; o runner envia `SIGTERM`. |
 | `/usage` | Mostra uso de 5 horas, semanal e mensal do OpenCode Go. |
+| `/git <subcomando>` | Executa git local no diretório do chat sem chamar o OpenCode: `status`, `diff`, `log`, `show`, `branch`, `switch`, `add`, `commit` e `help`. |
 
 O texto de ajuda está em `internal/bridge/bot.go`; o roteamento está em
 `commands.go`. Ao mudar comandos, atualize também esta tabela e `README.md`.
+
+Todos os comandos tratados em `handleCommand` são locais e não gastam tokens do
+modelo; apenas mensagens comuns e `/comandos` desconhecidos caem em
+`runOpencode`.
 
 ## Estado e concorrência
 
